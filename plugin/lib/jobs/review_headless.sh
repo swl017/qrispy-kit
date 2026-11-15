@@ -53,7 +53,7 @@ ALLOWED='Read Grep Glob Bash(sha256sum:*) Bash(shasum:*) Bash(qrispy config:*) B
 DIRS="$HOME/.claude $SCR $(dirname "$LIB") ${REVIEW_EXTRA_DIRS:-}"   # + the plugin: the reviewer reads the kit method files
 while read -r x; do if [ -n "$x" ] && [ -d "$x" ]; then DIRS="$DIRS $x"; fi; done < <(conf external-roots)  # other repositories' tickets (MASF)
 
-snapshot() { { find "$T" -type f ! -name "rev${round}.md"; ls "$P"/*.md "$(dirname "$LIB")"/method/*.md; if [ -n "$DELIV" ]; then echo "$DELIV"; fi; } | LC_ALL=C sort | xargs "${SHA[@]}"; }  # + the kit's method files the reviewer reads (RAL ticket 090)
+snapshot() { { find "$T" -type f ! -name "rev${round}.md"; ls "$P"/*.md "$(dirname "$LIB")"/method/*.md; if [ -n "$DELIV" ]; then echo "$DELIV"; fi; } | LC_ALL=C sort | tr '\n' '\0' | xargs -0 "${SHA[@]}"; }  # + the kit's method files the reviewer reads (RAL ticket 090)
 prompt_text() {
   echo "TICKET=$slug ROUND=$round"   # the session runs as the reviewer agent itself (--agent below); the fork skill is gone (RAL ticket 090 Q-5)
 }
