@@ -17,7 +17,7 @@ It was extracted from the repository of the RAL paper on active cooperative sens
 
 ## Install on a computer (once)
 
-Needs `git`, `python3` (3.8 or later) and the `claude` CLI on the login shell's PATH. The `qrispy:plan-page` skill also needs Node.js (for `npx`) and, for its layout screenshot, Google Chrome or Chromium; `install.py` lists both as optional rows (`NOTE` when missing, which does not fail the check) and does not install them. On macOS: `brew install node`, and Chrome in `/Applications` (the skill calls `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`, since macOS puts no `google-chrome` on PATH).
+Needs `git`, `python3` (3.8 or later) and the `claude` CLI on the login shell's PATH. The `qrispy:plan-page` skill also needs Node.js (for `npx`, which runs Lavish and Playwright at pinned versions) and, for its layout screenshot, Google Chrome; `install.py` lists both as optional rows (`NOTE` when missing, which does not fail the check) and does not install them. On macOS: `brew install node`, and Chrome in `/Applications`. The screenshot runs `npx -y playwright@1.64.1 screenshot --channel chrome --viewport-size "420, 900"`, which lays the page out at exactly 420 px through the DevTools protocol; Chrome's own `--headless --screenshot --window-size=420,…` cannot, because on macOS a headless window is never narrower than 500 px. On a Linux machine with only Chromium, run `npx -y playwright@1.64.1 install chromium` once and drop `--channel chrome`.
 
 ```bash
 git clone git@github.com:swl017/qrispy-kit.git ~/Code/qrispy-kit     # any folder; it is read in place
@@ -68,6 +68,7 @@ for f in tests/test_*.py; do python3 -I "$f"; done
 
 | Machine | Saved output |
 |---|---|
+| macOS 27 (arm64), the tree that moves the plan-page layout screenshot to Playwright (`--channel chrome`) and checks for Google Chrome in `install.py`; also the first Mac run of the optional Lavish rows | `tests/runs/macos-2026-11-15-playwright.txt` (all ten test files) |
 | macOS 27 (arm64), no `setsid(1)` | `tests/runs/macos-2026-11-05-hashfix.txt` (all nine test files, the tree of the commit that adds it); earlier runs belong to earlier trees: `macos-2026-11-05.txt` (S5), `macos-2026-11-05-rev1.txt` (the tree RAL ticket 090 rev2 reviewed), `macos-2026-11-05-rev2.txt` (`cd92e8a`) |
 | Linux work machine (host `usrg-sw-u20-Desktop`, Python 3.8), the tree that adds the optional Lavish prerequisite rows (npx, a headless Chrome) to `install.py` | `tests/runs/linux-2026-11-15-lavish-prereq.txt` (all ten test files); the macOS branch of those rows has not run on a Mac yet |
 | Linux work machine (host `usrg-sw-u20-Desktop`, Python 3.8), the tree that adds the outside-the-table warning (RAL ticket 090 Q-16) | `tests/runs/linux-2026-11-08-s11.txt` (all ten test files) |

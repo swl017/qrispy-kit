@@ -9,7 +9,7 @@ kit's clone; to update later, `git pull` in the clone and start a new session (t
                                     ~/.local/bin/qrispy, and remove an older guard registration (RAL ticket 090 Q-10 C)
     python3 install.py --home DIR   act on DIR/.claude and DIR/.local/bin instead (tests)
 
-Both modes also list optional tools (npx for Lavish pages, a Chrome for headless screenshots) as PASS or NOTE; a NOTE
+Both modes also list optional tools (npx for Lavish pages and the Playwright screenshot, Google Chrome for that screenshot) as PASS or NOTE; a NOTE
 never changes the exit code, and the installer does not install them.
 
 Settings files are backed up next to themselves (settings.json.bak-<time>) before any change.
@@ -80,14 +80,14 @@ def check(home=None):
 
 
 MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+LINUX_CHROME = "/opt/google/chrome/chrome"
 
 
 def headless_browser():
-    """A Chrome or Chromium the plan-page skill can screenshot with: on PATH (Linux), or the macOS app bundle."""
-    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
-        if shutil.which(name):
-            return shutil.which(name)
-    return MAC_CHROME if os.path.isfile(MAC_CHROME) else ""
+    """The Google Chrome that the plan-page skill's Playwright screenshot (`--channel chrome`) starts: the macOS app
+    bundle, or the Linux package's binary. A Chromium on PATH does not count, since that channel does not use it."""
+    path = MAC_CHROME if sys.platform == "darwin" else LINUX_CHROME
+    return path if os.path.isfile(path) else ""
 
 
 def optional():
@@ -98,8 +98,9 @@ def optional():
     return [
         ("npx on PATH (Lavish pages, the qrispy:plan-page skill)", bool(npx),
          npx or ("install Node.js: brew install node" if mac else "install Node.js, which brings npx")),
-        ("Chrome or Chromium for headless screenshots (qrispy:plan-page)", bool(browser),
-         browser or ("install Google Chrome into /Applications" if mac else "install google-chrome or chromium")),
+        ("Google Chrome for the layout screenshot (qrispy:plan-page, Playwright --channel chrome)", bool(browser),
+         browser or ("install Google Chrome into /Applications" if mac else
+                     "install Google Chrome, or with only Chromium run `npx -y playwright@1.64.1 install chromium` once and drop --channel chrome")),
     ]
 
 

@@ -65,7 +65,7 @@ def test_optional_tools_are_notes_not_failures():
         rc, out = install(home, path=empty)
         npx_rows = [l for l in out.splitlines() if "npx on PATH" in l]
         assert rc == 1 and len(npx_rows) == 1 and npx_rows[0].startswith("NOTE") and "Node.js" in npx_rows[0], out
-        assert "Chrome or Chromium" in out, out
+        assert "Google Chrome for the layout screenshot" in out, out
     finally:
         shutil.rmtree(home)
 
