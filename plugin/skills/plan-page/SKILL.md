@@ -1,7 +1,7 @@
 ---
 name: plan-page
-description: Show decisions, design alternatives, plans or experiment results to the user as an interactive HTML page in Lavish Editor instead of a chat message or a plan file, and record the answers back into the ticket. Use whenever the user asks to compare options so they can choose (even two options), to approve a plan, to review several items at once, or to interpret results with figures. Only where Lavish is available.
-when_to_use: 'several decisions at once, "옵션 비교", "설계안 보여 줘", "계획 승인", "결과 해석", "정리 페이지", triage of many items, any reply that would be a wall of text.'
+description: Show decisions, design alternatives, plans or experiment results to the user as an interactive HTML page in Lavish Editor instead of a chat message or a plan file, and record the answers back into the ticket. Use when a decision needs figures or a comparison too long for a chat question, when many items are reviewed at once, or when results are interpreted with figures. Ordinary decisions, even several, are asked as choices in the chat (the anti-slop rules, `qrispy:anti-slop` skill). Only where Lavish is available.
+when_to_use: '"설계안 보여 줘", "결과 해석", "정리 페이지", "페이지로 보여 줘", options that need figures or a long comparison table, triage of many items.'
 allowed-tools: Bash(npx -y lavish-axi@0.1.87:*), Bash(npx -y playwright@1.64.1 screenshot:*)
 ---
 

@@ -11,7 +11,7 @@ Definitions are in `${CLAUDE_PLUGIN_ROOT}/method/QRISPY_METHOD.md` §Orchestrati
 ## 1. Split the parent
 
 1. Write the children into the parent's `p_plan.md`: one row per child with its scope, the parent ACs it serves, what it needs from other children (`deps`), whether it changes code another child also changes, and whether it uses the GPU.
-2. Splitting is a design decision of the parent: ask the user (a Q item in the parent's `q_questions.md`, or a `qrispy:plan-page` round when there are several) before opening any child.
+2. Splitting is a design decision of the parent: ask the user (a Q item in the parent's `q_questions.md`, asked as choices when there are several, the anti-slop rules) before opening any child.
 3. Open each child with the `qrispy:ticket` skill. In its `state.json` write `"parent": "<SYSTEM NNN>"` (only the child names the parent); in its `ticket.md` say which parent ACs it serves. `qrispy show <parent>` and `qrispy ls --tree` must then list it.
 
 ## 2. Choose how each worker runs

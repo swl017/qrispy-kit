@@ -77,6 +77,8 @@ Prefer verification you can actually run over verification you assert. A number 
 recomputed independently is worth more than a number you agreed with, and a check
 you could not run is a finding ("unverifiable as recorded"), not a pass.
 
+When the ticket's deliverable is a document the user will own (a requirement, a design, a plan, a report), also audit it against the anti-slop rules (`skills/anti-slop/SKILL.md` in the plugin, the table under "Check each rule"). A concept that entered the document without the ticket record showing it was explained to the user and accepted, a value the user must set that the record does not show the user chose, a decision of the user's settled without a recorded answer, and a statement with no source reference or a proposal not marked as one are findings. Grade them as you grade any other: blocking when the user would have to explain or answer for that part of the document.
+
 ## Required output
 
 Write `REVIEW_FILE` and nothing else. It must open with **two** machine-read blocks,

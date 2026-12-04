@@ -233,3 +233,19 @@ The skills, their templates and the reviewer agent (`skills/` and `agents/` in t
 | Section | Rule or passage (as it now stands, shortened) | Origin |
 |---|---|---|
 | Whole agent | the fork skill's instructions live here only | RAL ticket 090 Q-5 (fork skill `qrispy-reviewer` folded into this agent) |
+
+### skills/anti-slop/SKILL.md
+
+| Section | Rule or passage (as it now stands, shortened) | Origin |
+|---|---|---|
+| whole file | the five anti-slop rules, and the audit with fixes offered as choices | the user's request of 2026-12-05; the five rules were decided on 2026-11-29 after a requirements table written by agents from many standards could not be explained by its owner (system OFP; no ticket) |
+
+### Passages that name the anti-slop rules
+
+| File | Passage (as it now stands, shortened) | Origin |
+|---|---|---|
+| rules/CORE.md | Anything you write for the user to own … follows the anti-slop rules | the user's request of 2026-12-05; the five rules were decided on 2026-11-29 after a requirements table written by agents from many standards could not be explained by its owner (system OFP; no ticket) |
+| skills/ticket/SKILL.md, step 7 | How you ask follows the anti-slop rules … | the user's request of 2026-12-05; the five rules were decided on 2026-11-29 after a requirements table written by agents from many standards could not be explained by its owner (system OFP; no ticket) |
+| skills/plan-page/SKILL.md, description | Use when a decision needs figures or a comparison too long for a chat question … (before: "even two options") | the user's request of 2026-12-05; the five rules were decided on 2026-11-29 after a requirements table written by agents from many standards could not be explained by its owner (system OFP; no ticket) |
+| skills/orchestrate/SKILL.md, step 2 | asked as choices when there are several | the user's request of 2026-12-05; the five rules were decided on 2026-11-29 after a requirements table written by agents from many standards could not be explained by its owner (system OFP; no ticket) |
+| method/REVIEW_PROMPT.md, The contract | also audit it against the anti-slop rules … | the user's request of 2026-12-05; the five rules were decided on 2026-11-29 after a requirements table written by agents from many standards could not be explained by its owner (system OFP; no ticket) |
