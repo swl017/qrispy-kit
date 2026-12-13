@@ -307,6 +307,33 @@ def session_of(t):
     return session_state(t.state.get("session"), t.state.get("session_id"))
 
 
+STATE_BYTES = 8192  # state.json stays compact; narrative belongs in the ticket files
+STATE_BYTES_CEILING = 16384  # the most a ticket's own `size_limit` may raise it to (RAL ticket 090 S12, Q-17)
+STATE_SIZE_CHECK = "state.json stays compact (≤ 8 KB; narrative belongs in the ticket files)"
+
+
+def state_size_result(state, size):
+    """One lint row for the size of state.json. A ticket whose state cannot be cut further raises its own limit with
+    `size_limit: {"bytes": N, "reason": "..."}` (8192 < N ≤ 16384, reason required); a raised limit is a WARN, never
+    a PASS, so it stays visible (RAL ticket 090 S12, Q-17)."""
+    if "size_limit" not in state:
+        return (size <= STATE_BYTES, STATE_SIZE_CHECK, f"{size} bytes")
+    sl = state["size_limit"]
+    b = sl.get("bytes") if isinstance(sl, dict) else None
+    reason = sl.get("reason") if isinstance(sl, dict) else None
+    if not isinstance(sl, dict):
+        prob = "size_limit is not an object {bytes, reason}"
+    elif not isinstance(b, int) or isinstance(b, bool) or not STATE_BYTES < b <= STATE_BYTES_CEILING:
+        prob = f"size_limit.bytes must be a whole number above {STATE_BYTES} and at most {STATE_BYTES_CEILING}"
+    elif not isinstance(reason, str) or not reason.strip():
+        prob = "size_limit.reason is empty: say why the state cannot be cut further"
+    elif size > b:
+        prob = f"over the raised limit of {b}"
+    else:
+        return ("warn", STATE_SIZE_CHECK, f"{size} bytes; limit raised to {b}: {reason.strip()}")
+    return (False, STATE_SIZE_CHECK, f"{size} bytes; {prob}")
+
+
 GO_KEYS = ("q", "kind", "what", "max_hours", "max_runs", "out", "until")
 
 
@@ -1156,8 +1183,7 @@ def lint_ticket(t):
         probs = [go_problem(g) for g in gs] if isinstance(gs, list) else ["go_scopes is not a list"]
         probs = [p for p in probs if p]
         res.append(("warn" if probs else True, "go_scopes: each scope has q, kind, what, max_hours, max_runs, out, until", "; ".join(probs)))
-    size = os.path.getsize(os.path.join(t.path, "state.json"))
-    res.append((size <= 8192, "state.json stays compact (≤ 8 KB; narrative belongs in the ticket files)", f"{size} bytes"))
+    res.append(state_size_result(t.state, os.path.getsize(os.path.join(t.path, "state.json"))))
     past_i = bool(re.match(r"^(S|P|Y|Z|closed|rev)", stage, re.I))
     past_p = bool(re.match(r"^(Y|Z|closed|rev)", stage, re.I))
     if past_i:

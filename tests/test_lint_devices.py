@@ -11,6 +11,8 @@ RAL ticket 090 S10 (Q-15; RAL lesson L-070 recur 4-5): a citation row that calls
 ticket, and the output must have a line starting with PASS; FAIL while unanswered, WARN once answered.
 RAL ticket 090 S11 (Q-16): outside the citation table, a sentence or table cell that names another ticket and makes a
 same-quantity claim is a WARN (never a FAIL); quotes, backticks, mentions, reported speech and place nouns are not claims.
+RAL ticket 090 S12 (Q-17): `state.json.size_limit` {bytes, reason} raises the 8 KB limit of one ticket up to 16 KB; a raised
+limit is a WARN, and an empty reason, an out-of-range value or a file over the raised limit is a FAIL.
 Run from the kit: python3 -I tests/test_lint_devices.py"""
 import json
 import os
@@ -472,6 +474,52 @@ def test_field_marked_none_has_no_table():
         q_file(r, [item(1, Q38 + "\n\n**Cross-ticket citations:** none\n\n" + options)])
         got = cite_rows(lint(r))
         assert len(got) == 1 and got[0].startswith("FAIL") and "no row for this ticket in the field" in got[0], got
+    finally:
+        shutil.rmtree(r)
+
+
+# --------------------------------------------------------------------------- state.json size limit (RAL 090 S12, Q-17)
+
+SIZE_CHECK = "state.json stays compact"
+
+
+def sized_ticket(r, pad, **extra):
+    ticket(r, "tickets/001-a", stage="Y", pad="x" * pad, **extra)
+    return os.path.getsize(os.path.join(r, "tickets", "001-a", "state.json"))
+
+
+def test_state_size_limit():
+    r = repo()
+    try:
+        # no field: PASS at or under 8192 bytes, FAIL above
+        assert sized_ticket(r, 100) <= 8192
+        assert row(lint(r), SIZE_CHECK).startswith("PASS")
+        n = sized_ticket(r, 9000)
+        got = row(lint(r), SIZE_CHECK)
+        assert n > 8192 and got.startswith("FAIL") and f"{n} bytes" in got, got
+        # a raise with a reason: WARN (never PASS), and the row shows the limit and the reason
+        sized_ticket(r, 9000, size_limit={"bytes": 12288, "reason": "37 one-line drift entries"})
+        got = row(lint(r), SIZE_CHECK)
+        assert got.startswith("WARN") and "limit raised to 12288" in got and "37 one-line drift entries" in got, got
+        # a raise without a reason, with a blank reason, or not an object: FAIL
+        for sl in ({"bytes": 12288}, {"bytes": 12288, "reason": "  "}, 12288):
+            sized_ticket(r, 9000, size_limit=sl)
+            got = row(lint(r), SIZE_CHECK)
+            assert got.startswith("FAIL"), (sl, got)
+        # out of range: above the 16384 ceiling, not above 8192, not a whole number
+        for b in (16385, 8192, 12288.5, "12288", True):
+            sized_ticket(r, 9000, size_limit={"bytes": b, "reason": "why"})
+            got = row(lint(r), SIZE_CHECK)
+            assert got.startswith("FAIL") and "size_limit.bytes" in got, (b, got)
+        # the ceiling itself is allowed; a file over its raised limit fails
+        sized_ticket(r, 9000, size_limit={"bytes": 16384, "reason": "why"})
+        assert row(lint(r), SIZE_CHECK).startswith("WARN")
+        sized_ticket(r, 13000, size_limit={"bytes": 12288, "reason": "why"})
+        got = row(lint(r), SIZE_CHECK)
+        assert got.startswith("FAIL") and "over the raised limit of 12288" in got, got
+        # a small file that still carries the field: WARN, so a stale raise stays visible
+        sized_ticket(r, 100, size_limit={"bytes": 12288, "reason": "why"})
+        assert row(lint(r), SIZE_CHECK).startswith("WARN")
     finally:
         shutil.rmtree(r)
 
