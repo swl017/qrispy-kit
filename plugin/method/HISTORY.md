@@ -240,6 +240,13 @@ The skills, their templates and the reviewer agent (`skills/` and `agents/` in t
 |---|---|---|
 | whole file | the five anti-slop rules, and the audit with fixes offered as choices | the user's request of 2026-12-05; the five rules were decided on 2026-11-29 after a requirements table written by agents from many standards could not be explained by its owner (system OFP; no ticket) |
 
+### skills/paper-pdf-download/SKILL.md
+
+| Section | Rule or passage (as it now stands, shortened) | Origin |
+|---|---|---|
+| whole file | downloading, verifying, renaming and filing paper PDFs through Claude in Chrome with KAIST library access | the user's request of 2026-12-13 to bring the separate `paper-pdf-download` plugin into the kit (no ticket); the text is that plugin's, written from the user's earlier download runs |
+| front matter, §0 step 2, §6 | `when_to_use` added; the reply language follows the user instead of a fixed "Korean"; `request_cowork_directory` only in Cowork | the same request: the kit is used from Claude Code on macOS and Ubuntu as well as from Cowork |
+
 ### Passages that name the anti-slop rules
 
 | File | Passage (as it now stands, shortened) | Origin |
