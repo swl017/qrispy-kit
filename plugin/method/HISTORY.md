@@ -38,6 +38,7 @@ The kit's method files (`QRISPY_METHOD.md`, `DEV_REVIEW_RECIPE.md`, `REVIEW_PROM
 | Ticket Revisit | from the old closeout. | RAL ticket 026 (spun off from RAL ticket 023) |
 | State File | Optional `roadmap_items` (list of ledger IDs) and `roadmap_note` (one line, when the ticket serves no item) li … | RAL ticket 086 (`roadmap_items`, `roadmap_note`) |
 | State File | Optional `go_scopes` lists scoped gos for GPU runs (see Orchestration). | RAL ticket 087 Q-7 (`go_scopes`) |
+| State File | `state.json` stays at or under 8 KB …; optional `size_limit` raises the limit for one ticket, up to 16 KB, with a reason, shown as a WARN | RAL ticket 090 S12, Q-17 |
 | State File | Optional `parent` names the ticket this one is a part of, as `"<SYSTEM> NNN"` (another system is allowed). Onl … | RAL ticket 087 Q-4 |
 | State File | Optional `session` holds the name of the agent session that currently owns the ticket, so other sessions can m … | RAL ticket 084 Q-30 |
 | State File | Optional `session` holds the name of the agent session that currently owns the ticket, so other sessions can m … | RAL ticket 087 Q-17 |
@@ -187,6 +188,7 @@ The skills, their templates and the reviewer agent (`skills/` and `agents/` in t
 | Before you end a session | the guard hook reads the approval line | RAL ticket 084 Q-42 |
 | Before you end a session | a plain commit command only | RAL lesson L-029 (`tickets/LESSONS.md`) |
 | Before you end a session | ask for the commit in its own line | PAPER1 ticket 002 (2026-10-18); RAL lesson L-023 |
+| Before you end a session | Only when it cannot be cut further … raise this ticket's limit with `size_limit` | RAL ticket 090 S12, Q-17 |
 
 ### skills/review/SKILL.md
 
